@@ -23,7 +23,7 @@ document.addEventListener("astro:page-load", () => {
           spread: 70,
           origin: { y: 0.6 },
         });
-      } catch (error) {
+      } catch {
         showToast("Error al descargar el CV", "error");
       }
     });

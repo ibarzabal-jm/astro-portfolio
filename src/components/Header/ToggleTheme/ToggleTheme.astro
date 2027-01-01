@@ -1,6 +1,6 @@
 ---
 import "./ToggleTheme.css";
-const uniqueId = Math.random().toString(36).substr(2, 9);
+const uniqueId = Math.random().toString(36).slice(2, 11);
 ---
 
 <button class="theme-toggle" aria-label="Cambiar tema">
@@ -11,9 +11,9 @@ const uniqueId = Math.random().toString(36).substr(2, 9);
     height="24"
     viewBox="0 0 24 24"
   >
-    <mask class="moon" id={`moon-mask-${uniqueId}`}>
+    <mask id={`moon-mask-${uniqueId}`}>
       <rect x="0" y="0" width="100%" height="100%" fill="white"></rect>
-      <circle cx="24" cy="10" r="6" fill="black"></circle>
+      <circle class="moon" cx="24" cy="10" r="6" fill="black"></circle>
     </mask>
     <circle
       class="sun"
