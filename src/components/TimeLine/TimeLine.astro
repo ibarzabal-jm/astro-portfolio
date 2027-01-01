@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 import "./TimeLine.css";
 import { experiences } from "@src/data/experiences";
 
-const currentLocale = Astro.request.headers.get("accept-language")?.split(",")[0] || "es-AR";
+const currentLocale = "es-AR";
 
 const formatDate = (date: Date) => {
   return date.toLocaleDateString(currentLocale, {
