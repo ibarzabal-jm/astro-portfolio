@@ -58,6 +58,14 @@ const experience = {
       </div>
       <div class="experience-content">
         <p class="description" set:html={experience.longDescription} />
+        {experience.milestones.length > 0 && <>
+          <h3>{t.careerProgression}:</h3>
+          <ul>
+            {experience.milestones.map((milestone, index, all) => <li>
+              <b>{milestone.label}</b> · {formatDate(milestone.date)} – {all[index + 1] ? formatDate(all[index + 1].date) : t.present}
+            </li>)}
+          </ul>
+        </>}
         <h3>{t.responsibilities}:</h3>
         <ul>
           {experience.responsibilities.map((resp) => <li>{resp}</li>)}
