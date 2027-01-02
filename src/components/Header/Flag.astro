@@ -1,0 +1,43 @@
+---
+import type { Locale } from "../../i18n";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false">
+  {locale === "es" && (
+    <>
+      <path fill="#75aadb" d="M0 0h30v20H0z" />
+      <path fill="#fff" d="M0 6.67h30v6.66H0z" />
+      <g fill="#f6b40e" stroke="#b77b00" stroke-width=".35">
+        <path d="M15 7.2v5.6m-2.8-2.8h5.6m-4.8-2 4 4m0-4-4 4" />
+        <circle cx="15" cy="10" r="1.5" />
+      </g>
+    </>
+  )}
+  {locale === "en" && (
+    <>
+      <path fill="#fff" d="M0 0h30v20H0z" />
+      {Array.from({ length: 7 }, (_, i) => (
+        <rect y={i * 40 / 13} width="30" height={20 / 13} fill="#b22234" />
+      ))}
+      <rect width="12" height={140 / 13} fill="#3c3b6e" />
+      {Array.from({ length: 5 }, (_, row) => Array.from({ length: 6 }, (_, col) => (
+        <circle cx={1 + col * 2} cy={1.2 + row * 2.1} r=".45" fill="#fff" />
+      )))}
+    </>
+  )}
+  {locale === "pt-br" && (
+    <>
+      <path fill="#009c3b" d="M0 0h30v20H0z" />
+      <path fill="#ffdf00" d="M15 2l12 8-12 8L3 10z" />
+      <circle cx="15" cy="10" r="4.5" fill="#002776" />
+      <path d="M11 8.8q4-.5 8 2.8" fill="none" stroke="#fff" stroke-width="1" />
+    </>
+  )}
+</svg>
+<style>
+  .flag {
+    display: inline-block; width: 1.5rem; height: 1rem; flex: none;
+    border-radius: 2px; box-shadow: 0 0 0 1px #0002;
+  }
+</style>

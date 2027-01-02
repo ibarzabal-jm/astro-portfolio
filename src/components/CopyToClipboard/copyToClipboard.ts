@@ -1,4 +1,5 @@
 import { showToast } from "../../utils/toast";
+import { clientMessages } from "../../i18n/client";
 
 function setupCopyToClipboard() {
   const copyButtons = document.querySelectorAll(".copy-button");
@@ -15,14 +16,14 @@ function setupCopyToClipboard() {
 
           button.classList.add("copied");
 
-          showToast("¡Copiado al portapapeles!", "success");
+          showToast(clientMessages().copied, "success");
 
           setTimeout(() => {
             button.classList.remove("copied");
           }, 3000);
         } catch (err) {
           console.error("Failed to copy text: ", err);
-          showToast("Error al copiar el texto", "error");
+          showToast(clientMessages().copyError, "error");
         }
       }
     });

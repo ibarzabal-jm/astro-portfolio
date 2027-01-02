@@ -1,0 +1,52 @@
+---
+import TimeLine from "./TimeLine/TimeLine.astro";
+import Layout from "../layouts/Layout.astro";
+import Container from "./Container.astro";
+import HomeHero from "./HomeHero/HomeHero.astro";
+import SectionHeader from "./SectionHeader.astro";
+import Contact from "./Contact/Contact.astro";
+import Projects from "./Projects/Projects.astro";
+import ContactLink from "./ContactLink/ContactLink.astro";
+import { messages, type Locale, type Section } from "../i18n";
+interface Props { locale: Locale; section?: Section }
+const { locale, section = "home" } = Astro.props;
+const t = messages[locale];
+---
+
+<Layout locale={locale} section={section} title={`Juanma Ibarzabal | ${t.portfolio}`}>
+  <main>
+    <Container id="home">
+      <HomeHero locale={locale} />
+    </Container>
+
+    <Container id="experiences">
+      <SectionHeader title={t.experience} icon="mdi:briefcase-variant-outline" />
+      <TimeLine locale={locale} />
+      <div class="contact-link-container">
+        <ContactLink locale={locale} />
+      </div>
+    </Container>
+
+    <Container id="projects">
+      <SectionHeader title={t.projects} icon="mdi:rocket-launch-outline" />
+      <Projects locale={locale} />
+    </Container>
+
+    <Container id="contact">
+      <SectionHeader title={t.contact} />
+      <Contact locale={locale} />
+    </Container>
+  </main>
+</Layout>
+
+<style>
+  main {
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  .contact-link-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+</style>

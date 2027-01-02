@@ -1,8 +1,11 @@
 ---
+import { messages, sectionPath, type Locale } from "../../i18n";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
 
 ---
 
-<a href="/#contact" class="contact-link"> ¿Te gustaría ser el siguiente? 😉 </a>
+<a href={sectionPath(locale, "contact")} class="contact-link" data-section-link>{messages[locale].nextContact}</a>
 
 <style>
   .contact-link {

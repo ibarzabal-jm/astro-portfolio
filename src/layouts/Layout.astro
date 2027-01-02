@@ -2,21 +2,61 @@
 import Header from "../components/Header/Header.astro";
 import Footer from "../components/Footer/Footer.astro";
 import { ClientRouter } from "astro:transitions";
+import { locales, messages, pagePath, sectionPath, type Locale, type Section } from "../i18n";
 
 interface Props {
   title: string;
+  locale: Locale;
+  company?: string;
+  section?: Section;
 }
 
-const { title } = Astro.props;
+const { title, locale, company, section } = Astro.props;
+const description = messages[locale].description;
+const site = "https://www.ibarzabal.ar";
+const localizedPath = (lang: Locale) => company ? pagePath(lang, company) : sectionPath(lang, section);
+const canonical = new URL(localizedPath(locale), site).href;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (() => {
+        let mode = "system";
+        try {
+          const saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark" || saved === "system") mode = saved;
+        } catch { /* Storage may be unavailable. */ }
+        const dark = mode === "dark" || (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.themeMode = mode;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+    <script is:inline>
+      (() => {
+        if (location.pathname !== "/") return;
+        try {
+          const saved = localStorage.getItem("portfolio-locale");
+          const languages = navigator.languages || [navigator.language];
+          let locale = saved === "es" || saved === "en" || saved === "pt-br" ? saved : null;
+          if (!locale) {
+            for (const language of languages) {
+              const base = language.toLowerCase().split(/[-_]/)[0];
+              if (base === "es" || base === "en" || base === "pt") {
+                locale = base === "pt" ? "pt-br" : base;
+                break;
+              }
+            }
+          }
+          if (locale && locale !== "es") location.replace("/" + locale + "/home" + location.search + location.hash);
+        } catch { /* Keep the Spanish page when storage is unavailable. */ }
+      })();
+    </script>
     <meta
       name="description"
-      content="Portfolio de Juanma Ibarzabal Salles, frontend developer. Hecho con Astro."
+      content={description}
     />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/piojito.ico" />
@@ -28,10 +68,13 @@ const { title } = Astro.props;
     <meta property="og:title" content={title} />
     <meta
       property="og:description"
-      content="Portfolio de Juanma Ibarzabal Salles, frontend developer. Hecho con Astro."
+      content={description}
     />
     <meta property="og:image" content="https://www.ibarzabal.ar/portfolio.webp" />
-    <meta property="og:url" content="https://www.ibarzabal.ar/" />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    {locales.map(lang => <link rel="alternate" hreflang={lang} href={new URL(localizedPath(lang), site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(localizedPath("es"), site).href} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@JuanmaPiojoso" />
@@ -39,23 +82,23 @@ const { title } = Astro.props;
     <meta name="twitter:title" content={title} />
     <meta
       name="twitter:description"
-      content="Portfolio de Juanma Ibarzabal Salles, frontend developer. Hecho con Astro."
+      content={description}
     />
     <meta name="twitter:image" content="https://www.ibarzabal.ar/portfolio.webp" />
 
     <ClientRouter />
   </head>
   <body>
-    <Header transition:persist />
+    <Header locale={locale} company={company} section={section} />
     <slot />
-    <Footer />
-    <div id="toast-container"></div>
+    <Footer locale={locale} />
+    <div id="toast-container" aria-live="polite"></div>
   </body>
 </html>
 
 <style is:global>
   :root {
-    color-scheme: dark light;
+    color-scheme: light;
     --default: #fff;
     --primary-50: #f9fafb;
     --primary-100: #f3f4f6;
@@ -86,6 +129,7 @@ const { title } = Astro.props;
   }
 
   [data-theme="dark"] {
+    color-scheme: dark;
     --default: #000;
     --primary-50: #111827;
     --primary-100: #1f2937;
@@ -205,6 +249,10 @@ const { title } = Astro.props;
       scroll-behavior: auto;
       animation-duration: 0s;
     }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   #toast-container {
@@ -242,11 +290,4 @@ const { title } = Astro.props;
   }
 </style>
 
-<script is:inline>
-  function applyTheme() {
-    const theme = localStorage.getItem("theme") || "light";
-    document.documentElement.setAttribute("data-theme", theme);
-  }
-  applyTheme();
-  document.addEventListener("astro:after-swap", applyTheme);
-</script>
+<script src="../scripts/preferences.ts"></script>

@@ -1,4 +1,9 @@
-<button class="downloadCV-button"> Descargar CV </button>
+---
+import { messages, type Locale } from "../../../i18n";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<button class="downloadCV-button">{messages[locale].download}</button>
 
 <style>
   button {

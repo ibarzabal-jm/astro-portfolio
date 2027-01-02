@@ -9,7 +9,7 @@ export const experiences = {
     logo: "mercadolibre",
     shortDescription:
       "Iniciando un nuevo desafío en la empresa más grande de latinoaméríca con esperanzas, sueños y desafios.",
-    longDescription: "En construcción 🚧 , estoy escribiendo esto en mi 3er día recién.",
+    longDescription: "Desarrollo y mantengo un CRM utilizado por más de 25.000 representantes de experiencia del cliente. También colaboro en el diseño e implementación del administrador y la orquestación de sus microfrontends.",
     responsibilities: ["Desarrollador y mantenimiento del CRM para +25k de representantes en el area de CX.", "Colaborador en el diseño, desarrolo y ejecucion del Admin para la configuración de dicho CRM y orquetación de los Microfrontends participantes"],
     technologies: ["React.js", "TypeScript", "Internal libraries"],
     color: "orange",

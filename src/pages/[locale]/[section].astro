@@ -1,0 +1,12 @@
+---
+import HomePage from "../../components/HomePage.astro";
+import { sections, type Section } from "../../i18n";
+export function getStaticPaths() {
+  return ["en", "pt-br"].flatMap(locale =>
+    sections.map(section => ({ params: { locale, section } }))
+  );
+}
+const locale = Astro.params.locale as "en" | "pt-br";
+const section = Astro.params.section as Section;
+---
+<HomePage locale={locale} section={section} />

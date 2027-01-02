@@ -1,15 +1,17 @@
 ---
 import { Icon } from "astro-icon/components";
 import "./CopyToClipboard.css";
+import { messages, type Locale } from "../../i18n";
 
 interface Props {
   value: string;
+  locale: Locale;
 }
 
-const { value } = Astro.props;
+const { value, locale } = Astro.props;
 ---
 
-<button class="copy-button" data-value={value} aria-label="Copiar al portapapeles">
+<button class="copy-button" data-value={value} aria-label={messages[locale].copy}>
   <span class="copy-icon">
     <Icon name="mdi:clipboard-text-multiple-outline" />
   </span>

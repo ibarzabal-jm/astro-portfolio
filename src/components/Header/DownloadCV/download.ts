@@ -1,4 +1,5 @@
 import { showToast } from "@src/utils/toast";
+import { clientMessages } from "@src/i18n/client";
 
 document.addEventListener("astro:page-load", () => {
   const buttons = document.querySelectorAll(".downloadCV-button");
@@ -24,7 +25,7 @@ document.addEventListener("astro:page-load", () => {
           origin: { y: 0.6 },
         });
       } catch {
-        showToast("Error al descargar el CV", "error");
+        showToast(clientMessages().downloadError, "error");
       }
     });
   });

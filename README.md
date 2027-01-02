@@ -29,6 +29,12 @@ Abre http://localhost:4321.
 | `pnpm build` | Comprobación de tipos y generación en `dist/` |
 | `pnpm preview` | Vista previa de la compilación |
 | `pnpm lint` | Análisis de código |
+| `pnpm test` | Pruebas de idioma y tema |
+| `pnpm test:build` | Verifica las rutas y enlaces de una compilación existente |
 | `pnpm format` | Formateo de archivos |
 
 Las experiencias se editan en `src/data/experiences.ts` y los proyectos en `src/components/Projects/Projects.astro`. El formulario utiliza Web3Forms y requiere conexión a Internet para enviar mensajes.
+
+Las traducciones de la interfaz y los proyectos están en `src/i18n/index.ts` y las de experiencias en `src/i18n/experiences.ts`. Español usa las rutas originales y los otros idiomas usan los prefijos `/en` y `/pt-br`. El tema sigue al sistema por defecto y el botón alterna entre claro y oscuro, guardando la elección.
+
+La sección de inicio tiene las rutas `/home`, `/en/home` y `/pt-br/home`. Las raíces `/`, `/en` y `/pt-br` siguen disponibles como entradas al portfolio.

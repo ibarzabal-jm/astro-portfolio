@@ -1,8 +1,11 @@
 ---
 import "./Hamburger.css";
+import { messages, type Locale } from "../../../i18n";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
 ---
 
-<button class="hamburger" aria-label="Menu">
+<button class="hamburger" aria-label={messages[locale].menu} aria-expanded="false" aria-controls="mobile-sidebar">
   <span class="line"></span>
   <span class="line"></span>
   <span class="line"></span>

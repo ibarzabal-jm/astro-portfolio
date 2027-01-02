@@ -1,38 +1,19 @@
 ---
+import { messages, type Locale } from "../../../i18n";
 import "./ToggleTheme.css";
-const uniqueId = Math.random().toString(36).slice(2, 11);
+interface Props { locale: Locale }
+const t = messages[Astro.props.locale];
+const maskId = `theme-mask-${Math.random().toString(36).slice(2, 11)}`;
 ---
-
-<button class="theme-toggle" aria-label="Cambiar tema">
-  <svg
-    class="sun-and-moon"
-    aria-hidden="true"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-  >
-    <mask id={`moon-mask-${uniqueId}`}>
-      <rect x="0" y="0" width="100%" height="100%" fill="white"></rect>
-      <circle class="moon" cx="24" cy="10" r="6" fill="black"></circle>
-    </mask>
-    <circle
-      class="sun"
-      cx="12"
-      cy="12"
-      r="6"
-      mask={`url(#moon-mask-${uniqueId})`}
-      fill="currentColor"></circle>
-    <g class="sun-beams" stroke="currentColor">
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-      <line x1="1" y1="12" x2="3" y2="12"></line>
-      <line x1="21" y1="12" x2="23" y2="12"></line>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-    </g>
-  </svg>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label={t.dark} title={t.theme} aria-pressed="false">
+    <svg class="sun-and-moon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+      <mask class="moon" id={maskId}>
+        <rect width="100%" height="100%" fill="white" />
+        <circle cx="24" cy="10" r="6" fill="black" />
+      </mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask={`url(#${maskId})`} />
+      <g class="sun-beams">
+        <path d="M12 1v2 M12 21v2 M4.2 4.2l1.5 1.5 M18.3 18.3l1.5 1.5 M1 12h2 M21 12h2 M4.2 19.8l1.5-1.5 M18.3 5.7l1.5-1.5" />
+      </g>
+    </svg>
 </button>
-
-<script src="./toggleTheme.ts"></script>
