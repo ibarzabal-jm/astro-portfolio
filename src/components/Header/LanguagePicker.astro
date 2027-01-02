@@ -1,0 +1,29 @@
+---
+import { languageNames, locales, messages, pagePath, sectionPath, type Locale, type Section } from "../../i18n";
+import Flag from "./Flag.astro";
+interface Props { locale: Locale; company?: string; section?: Section }
+const { locale, company, section } = Astro.props;
+---
+<details class="language-picker">
+  <summary aria-label={messages[locale].language}><Flag locale={locale} /> {languageNames[locale]}</summary>
+  <div class="language-options">
+    {locales.map(lang => (
+      <a href={company ? pagePath(lang, company) : sectionPath(lang, section)} lang={lang} hreflang={lang}
+        aria-current={lang === locale ? "true" : undefined} data-locale-link={lang}>
+        <Flag locale={lang} /> {languageNames[lang]}
+      </a>
+    ))}
+  </div>
+</details>
+<style>
+  .language-picker { position: relative; color: var(--primary-900); }
+  summary { cursor: pointer; white-space: nowrap; }
+  summary, a { display: flex; align-items: center; gap: .5rem; }
+  .language-options {
+    position: absolute; top: 100%; right: 0; min-width: 8rem; z-index: 10;
+    display: grid; padding: .4rem; background: var(--primary-100);
+    border: 1px solid var(--primary-300); border-radius: .5rem;
+  }
+  a { padding: .4rem; color: var(--primary-900); text-decoration: none; }
+  a:hover, a[aria-current] { text-decoration: underline; }
+</style>

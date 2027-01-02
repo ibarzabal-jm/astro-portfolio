@@ -1,9 +1,11 @@
 import { showToast } from "@src/utils/toast";
+import { clientMessages } from "@src/i18n/client";
 
-const form = document.getElementById("contact-form") as HTMLFormElement;
-
-form.addEventListener("submit", async (e) => {
+document.addEventListener("submit", async (e) => {
+  const form = e.target;
+  if (!(form instanceof HTMLFormElement) || form.id !== "contact-form") return;
   e.preventDefault();
+  const t = clientMessages();
   const formData = new FormData(form);
 
   const fetchUrl = "https://api.web3forms.com/submit";
@@ -15,7 +17,7 @@ form.addEventListener("submit", async (e) => {
     });
 
     if (response.ok) {
-      showToast("¡Mensaje enviado con éxito!");
+      showToast(t.sent);
       form.reset();
 
       const confetti = (await import("canvas-confetti")).default;
@@ -31,7 +33,7 @@ form.addEventListener("submit", async (e) => {
   } catch (error) {
     console.error("Error:", error);
     showToast(
-      "Hubo un error al enviar el mensaje. Por favor, intenta de nuevo o ponte en contacto conmigo por otro medio.",
+      t.sendError,
       "error"
     );
   }

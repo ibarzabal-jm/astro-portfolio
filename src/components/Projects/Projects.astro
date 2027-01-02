@@ -1,14 +1,15 @@
 ---
 import ProjectCard from "./ProjectCard/ProjectCard.astro";
 import "./Projects.css";
+import { messages, type Locale } from "../../i18n";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
 
 const projects = [
   {
     title: "Aerolab Challenge",
-    description:
-      "Challenge de la empresa Aerolab para el puesto Frontend Developer, realizado con Nextjs (app router), Typescript, Css Modules.",
-    image: "projects/img/aerolab.webp",
-    video: "projects/video/aerolab.mp4",
+    image: "/projects/img/aerolab.webp",
+    video: "/projects/video/aerolab.mp4",
     github: "https://github.com/ibarzabal-jm/aerolab-frontend-dev-coding-challenge",
     demo: "https://juanma-aerolab-challenge.netlify.app",
     technologies: [
@@ -23,17 +24,14 @@ const projects = [
   },
   {
     title: "Buscaminas",
-    description: "Clasico juego de buscaminas, realizado con React.js, Css y Typescript.",
-    image: "projects/img/buscamina.webp",
-    video: "projects/video/buscamina.mp4",
+    image: "/projects/img/buscamina.webp",
+    video: "/projects/video/buscamina.mp4",
     github: "https://github.com/ibarzabal-jm/React-Minesweeper",
     demo: "https://juanma-minesweeper.netlify.app/",
     technologies: ["React", "Css", "Typescript"],
   },
   {
     title: "NeonGiphy Search",
-    description:
-      "Buscador de gifs con estilo Neon, realizado con Next.js y Typescript. Está inactivo temporalmente por coste de Vercel (me exedí en la cantidad de imagenes)",
     image: "/projects/img/neongiphy.webp",
     video: "/projects/video/neongiphy.mp4",
     github: "https://github.com/ibarzabal-jm/Giphy-Next-App",
@@ -41,8 +39,6 @@ const projects = [
   },
   {
     title: "Juanma Pokedex",
-    description:
-      "Desafío 5 de DevOff: Es una Pokedex hecha en React.js utilizando Chakra-UI, haciendo uso de la api pokeapi.co",
     image: "/projects/img/pokedex.webp",
     video: "/projects/video/pokedex.mp4",
     github: "https://github.com/ibarzabal-jm/React-Pokedex-DevOff-Desafio-5",
@@ -53,5 +49,7 @@ const projects = [
 ---
 
 <div class="projects-container">
-  {projects.map((project) => <ProjectCard {...project} />)}
+  {projects.map((project, index) => <ProjectCard {...project} locale={locale}
+    title={index === 1 ? ({ es: "Buscaminas", en: "Minesweeper", "pt-br": "Campo Minado" }[locale]) : project.title}
+    description={messages[locale].projectDescriptions[index]} />)}
 </div>

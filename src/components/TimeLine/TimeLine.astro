@@ -2,8 +2,13 @@
 import { Icon } from "astro-icon/components";
 import "./TimeLine.css";
 import { experiences } from "@src/data/experiences";
+import { messages, pagePath, type Locale } from "../../i18n";
+import { getExperience } from "../../i18n/experiences";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
 
-const currentLocale = "es-AR";
+const currentLocale = locale === "es" ? "es-AR" : locale === "en" ? "en-US" : "pt-BR";
 
 const formatDate = (date: Date) => {
   return date.toLocaleDateString(currentLocale, {
@@ -13,8 +18,8 @@ const formatDate = (date: Date) => {
 };
 
 const JOBS = Object.entries(experiences).map(([key, job]) => ({
-  ...job,
-  detailLink: `/experiencia/${key}`,
+  ...getExperience(key as keyof typeof experiences, locale),
+  detailLink: pagePath(locale, key),
   initDate: formatDate(job.initDate),
   endDate: job.endDate === "now" ? "now" : formatDate(job.endDate as Date),
 }));
@@ -48,19 +53,14 @@ const JOBS = Object.entries(experiences).map(([key, job]) => ({
             <p transition:name={`period-${job.company}`}>
               <Icon name="mdi:calendar" />
               {job.initDate} -
-              {job.endDate === "now"
-                ? new Date().toLocaleDateString(currentLocale, {
-                    month: "short",
-                    year: "numeric",
-                  })
-                : job.endDate}
+              {job.endDate === "now" ? t.present : job.endDate}
             </p>
           </div>
 
           <div class="timeline-body">
             <p class="timeline-description">{job.shortDescription}</p>
             <a href={job.detailLink} class="timeline-know-more">
-              Saber más <Icon name="mdi:arrow-right" />
+              {t.more} <Icon name="mdi:arrow-right" />
             </a>
           </div>
         </div>

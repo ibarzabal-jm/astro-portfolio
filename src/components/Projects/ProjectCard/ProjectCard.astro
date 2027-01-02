@@ -1,9 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
 import "./ProjectCard.css";
+import { messages, type Locale } from "../../../i18n";
 
 interface Props {
   title: string;
+  locale: Locale;
   description: string;
   image: string;
   video: string;
@@ -12,12 +14,13 @@ interface Props {
   technologies: string[];
 }
 
-const { title, description, image, video, github, demo, technologies } = Astro.props;
+const { title, description, image, video, github, demo, technologies, locale } = Astro.props;
+const t = messages[locale];
 ---
 
 <div class="project-card">
   <div class="project-media">
-    <img src={image} alt={`Captura de pantalla del proyecto ${title}`} />
+    <img src={image} alt={`${t.screenshot} ${title}`} />
     <video
       src={video}
       muted
@@ -25,10 +28,8 @@ const { title, description, image, video, github, demo, technologies } = Astro.p
       playsinline
       autoplay
       preload="auto"
-      aria-label={`Demostración del proyecto ${title}`}
+      aria-label={`${t.projectDemo} ${title}`}
     >
-      <track kind="captions" src="" srclang="es" label="Español" />
-      Tu navegador no soporta el elemento de video.
     </video>
   </div>
   <div class="project-content">
@@ -41,7 +42,7 @@ const { title, description, image, video, github, demo, technologies } = Astro.p
       {
         demo && (
           <a href={demo} class="btn-outline" target="_blank" rel="noopener noreferrer">
-            <Icon name="mdi:open-in-new" /> Ver Proyecto
+            <Icon name="mdi:open-in-new" /> {t.viewProject}
           </a>
         )
       }

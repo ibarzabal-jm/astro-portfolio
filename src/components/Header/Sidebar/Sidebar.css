@@ -59,9 +59,10 @@
   justify-content: center;
   gap: 2rem;
   padding: 2rem;
-  overflow: hidden;
+  overflow: visible;
+  flex-wrap: wrap;
 
-  & button {
+  & .downloadCV-button {
     transition-delay: 0.62s;
     transition:
       transform 0.3s ease-in-out,
@@ -69,12 +70,19 @@
     opacity: 0.1;
   }
 
-  & button:nth-child(1) {
+  & .downloadCV-button:nth-child(1) {
     transform: translateX(250px);
   }
-  & button:nth-child(2) {
+  & .downloadCV-button:nth-child(2) {
     transform: translateX(200px);
   }
+}
+
+.sidebar .language-options {
+  top: auto;
+  bottom: 100%;
+  right: auto;
+  left: 0;
 }
 
 .sidebar.active {
@@ -90,26 +98,26 @@
   opacity: 1;
 }
 
-.sidebar.active .sidebar-footer button {
+.sidebar.active .sidebar-footer .downloadCV-button {
   transform: translateX(0);
   opacity: 1;
 }
 
-.sidebar:not(.active) .sidebar-footer button {
+.sidebar:not(.active) .sidebar-footer .downloadCV-button {
   transition:
     transform 0.3s ease-in-out,
     opacity 0.3s ease-in-out;
 }
 
-.sidebar:not(.active) .sidebar-footer button:nth-child(1) {
+.sidebar:not(.active) .sidebar-footer .downloadCV-button:nth-child(1) {
   transform: translateX(-250px);
 }
 
-.sidebar:not(.active) .sidebar-footer button:nth-child(2) {
+.sidebar:not(.active) .sidebar-footer .downloadCV-button:nth-child(2) {
   transform: translateX(200px);
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 1024px) {
   .sidebar {
     display: none;
   }

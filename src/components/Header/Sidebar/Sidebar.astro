@@ -1,27 +1,33 @@
 ---
 import ToggleTheme from "../ToggleTheme/ToggleTheme.astro";
 import DownloadCV from "../DownloadCV/DownloadCV.astro";
+import LanguagePicker from "../LanguagePicker.astro";
+import type { Locale, Section } from "../../../i18n";
 import "./Sidebar.css";
 
 interface Props {
   navItems: { href: string; label: string }[];
+  locale: Locale;
+  company?: string;
+  section?: Section;
 }
 
-const { navItems } = Astro.props;
+const { navItems, locale, company, section } = Astro.props;
 ---
 
-<div class="sidebar">
+<div class="sidebar" id="mobile-sidebar" inert>
   <nav>
     {
       navItems.map((item) => (
-        <a href={item.href} class="nav-item-sidebar">
+        <a href={item.href} class="nav-item-sidebar" data-section-link>
           {item.label}
         </a>
       ))
     }
   </nav>
   <div class="sidebar-footer">
-    <ToggleTheme />
-    <DownloadCV />
+    <LanguagePicker locale={locale} company={company} section={section} />
+    <ToggleTheme locale={locale} />
+    <DownloadCV locale={locale} />
   </div>
 </div>

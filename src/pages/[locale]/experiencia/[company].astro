@@ -1,0 +1,12 @@
+---
+import ExperiencePage from "../../../components/ExperiencePage.astro";
+import { experiences } from "../../../data/experiences";
+export function getStaticPaths() {
+  return ["en", "pt-br"].flatMap(locale =>
+    Object.keys(experiences).map(company => ({ params: { locale, company } }))
+  );
+}
+const locale = Astro.params.locale as "en" | "pt-br";
+const company = Astro.params.company as keyof typeof experiences;
+---
+<ExperiencePage locale={locale} company={company} />

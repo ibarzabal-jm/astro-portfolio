@@ -3,39 +3,45 @@ import ToggleTheme from "./ToggleTheme/ToggleTheme.astro";
 import DownloadCV from "./DownloadCV/DownloadCV.astro";
 import Hamburger from "./Hamburger/Hamburger.astro";
 import Sidebar from "./Sidebar/Sidebar.astro";
+import LanguagePicker from "./LanguagePicker.astro";
+import { messages, sectionPath, type Locale, type Section } from "../../i18n";
 import "./Header.css";
 
+interface Props { locale: Locale; company?: string; section?: Section }
+const { locale, company, section } = Astro.props;
+const t = messages[locale];
 const navItems = [
-  { href: "/#home", label: "Inicio" },
-  { href: "/#experiences", label: "Experiencia" },
-  { href: "/#projects", label: "Proyectos" },
-  { href: "/#contact", label: "Contacto" },
+  { href: sectionPath(locale), label: t.home },
+  { href: sectionPath(locale, "experiences"), label: t.experience },
+  { href: sectionPath(locale, "projects"), label: t.projects },
+  { href: sectionPath(locale, "contact"), label: t.contact },
 ];
 ---
 
 <header>
   <div class="header-menu">
-    <a href="/#home" class="nav-item logo"> Juanma Ibarzabal </a>
+    <a href={sectionPath(locale)} class="nav-item logo" data-section-link> Juanma Ibarzabal </a>
 
     <div class="desktop-menu">
       <nav>
         {
           navItems.slice(1, navItems.length).map((item) => (
-            <a href={item.href} class="nav-item">
+            <a href={item.href} class="nav-item" data-section-link>
               {item.label}
             </a>
           ))
         }
       </nav>
       <hr />
-      <ToggleTheme />
-      <DownloadCV />
+      <LanguagePicker locale={locale} company={company} section={section} />
+      <ToggleTheme locale={locale} />
+      <DownloadCV locale={locale} />
     </div>
 
-    <Hamburger />
+    <Hamburger locale={locale} />
   </div>
 
-  <Sidebar navItems={navItems} />
+  <Sidebar navItems={navItems} locale={locale} company={company} section={section} />
 </header>
 
 <script>

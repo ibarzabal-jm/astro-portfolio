@@ -1,6 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
 import "./Footer.css";
+import { messages, type Locale } from "../../i18n";
+interface Props { locale: Locale }
+const t = messages[Astro.props.locale];
 ---
 
 <footer>
@@ -11,13 +14,13 @@ import "./Footer.css";
       rel="noopener noreferrer"
       class="made-with-love"
     >
-      Hecho con <Icon name="mdi:heart" /> por @ibarzabal-jm
+      {t.made} <Icon name="mdi:heart" /> {t.by} @ibarzabal-jm
     </a>
     <a
       href="https://www.linkedin.com/in/juan-manuel-ibarzabal/"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Signature of Juanma Ibarzabal"
+      aria-label={t.signature}
       class="signature"
     >
       <Icon name="signature" />

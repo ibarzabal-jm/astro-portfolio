@@ -1,0 +1,8 @@
+---
+import HomePage from "../../components/HomePage.astro";
+export function getStaticPaths() {
+  return ["en", "pt-br"].map(locale => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as "en" | "pt-br";
+---
+<HomePage locale={locale} />

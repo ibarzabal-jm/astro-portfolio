@@ -1,6 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
 import "./HomeHero.css";
+import { messages, type Locale } from "../../i18n";
+interface Props { locale: Locale }
+const t = messages[Astro.props.locale];
 
 const startDate = new Date(2021, 3, 1);
 const today = new Date();
@@ -17,21 +20,20 @@ if (hasNotReachedAnniversary) years--;
     <div class="image-background"></div>
   </div>
   <div class="hero-content">
-    <h1>Hola, soy Juanma <span class="wave">👋</span></h1>
+    <h1>{t.greeting} <span class="wave">👋</span></h1>
     <p class="hero-description">
-      Soy un desarrollador web con <strong> más de {years} años de experiencia</strong> con React y Nextjs.
-      Me gusta crear paginas web, con muchas funcionalidades y con bonitas interfaces.
+      {t.heroBefore} <strong>{t.heroYears.replace("{years}", String(years))}</strong> {t.heroAfter}
     </p>
     <div class="location-availability">
       <p class="location">
         <Icon name="mdi:map-marker-outline" />
-        Buenos Aires, Argentina
+        {t.location}
       </p>
       <p class="availability">
         <span class="availability-dot-container">
           <span class="availability-dot"></span>
         </span>
-        Disponible para nuevos desafíos
+        {t.available}
       </p>
     </div>
     <div class="social-links">
