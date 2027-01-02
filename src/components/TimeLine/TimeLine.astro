@@ -17,12 +17,28 @@ const formatDate = (date: Date) => {
   });
 };
 
-const JOBS = Object.entries(experiences).map(([key, job]) => ({
-  ...getExperience(key as keyof typeof experiences, locale),
-  detailLink: pagePath(locale, key),
-  initDate: formatDate(job.initDate),
-  endDate: job.endDate === "now" ? "now" : formatDate(job.endDate as Date),
-}));
+const previousRoleDescriptions: Record<Locale, string> = {
+  es: "Participé en el desarrollo del CRM de gestión de casos, su administrador y el sistema de búsqueda para Customer Experience.",
+  en: "I contributed to the case management CRM, its administration app and its search system for Customer Experience.",
+  "pt-br": "Participei do desenvolvimento do CRM de gestão de casos, do administrador e do sistema de busca para Customer Experience.",
+};
+const JOBS = Object.entries(experiences).flatMap(([key, job]) => {
+  const experience = getExperience(key as keyof typeof experiences, locale);
+  const base = { ...experience, detailLink: pagePath(locale, key) };
+  if (!experience.milestones.length) return [{
+    ...base, id: key, transitionSuffix: "", initDate: formatDate(job.initDate),
+    endDate: job.endDate === "now" ? "now" : formatDate(job.endDate as Date),
+  }];
+  return experience.milestones.map((milestone, index, all) => ({
+    ...base,
+    id: index === all.length - 1 ? key : `${key}-${index}`,
+    transitionSuffix: index === all.length - 1 ? "" : `-role-${index}`,
+    title: milestone.label,
+    shortDescription: index === all.length - 1 ? experience.shortDescription : previousRoleDescriptions[locale],
+    initDate: formatDate(milestone.date),
+    endDate: all[index + 1] ? formatDate(all[index + 1].date) : "now",
+  })).reverse();
+});
 ---
 
 <ol class="timeline">
@@ -32,25 +48,25 @@ const JOBS = Object.entries(experiences).map(([key, job]) => ({
         <div class="timeline-marker" />
         <div class="timeline-panel">
           <div class="timeline-header">
-            <div class="timeline-header-logo" transition:name={`logo-${job.logo}`}>
+            <div class="timeline-header-logo" transition:name={`logo-${job.logo}${job.transitionSuffix}`}>
               <Icon name={job.logo} class="company-logo" />
             </div>
             <div>
               <h3 class="timeline-title" transition:name={`title-${job.title}`}>
                 {job.title}
               </h3>
-              <h4 class="timeline-company" transition:name={`company-${job.company}`}>
+              <h4 class="timeline-company" transition:name={`company-${job.company}${job.transitionSuffix}`}>
                 {job.company}
               </h4>
             </div>
           </div>
 
           <div class="timeline-extra-info">
-            <p transition:name={`location-${job.company}`}>
+            <p transition:name={`location-${job.company}${job.transitionSuffix}`}>
               <Icon name="mdi:map-marker-outline" />
               {job.location}
             </p>
-            <p transition:name={`period-${job.company}`}>
+            <p transition:name={`period-${job.company}${job.transitionSuffix}`}>
               <Icon name="mdi:calendar" />
               {job.initDate} -
               {job.endDate === "now" ? t.present : job.endDate}

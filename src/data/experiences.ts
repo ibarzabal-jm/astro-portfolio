@@ -3,17 +3,33 @@ export const experiences = {
     endDate: "now",
     initDate: new Date("2024-11-04"),
     company: "Mercado Libre",
-    title: "Software Engineer",
+    title: "Senior Software Engineer",
     location: "Argentina, Buenos Aires",
     url: "https://www.mercadolibre.com",
     logo: "mercadolibre",
     shortDescription:
-      "Iniciando un nuevo desafío en la empresa más grande de latinoaméríca con esperanzas, sueños y desafios.",
-    longDescription: "Desarrollo y mantengo un CRM utilizado por más de 25.000 representantes de experiencia del cliente. También colaboro en el diseño e implementación del administrador y la orquestación de sus microfrontends.",
-    responsibilities: ["Desarrollador y mantenimiento del CRM para +25k de representantes en el area de CX.", "Colaborador en el diseño, desarrolo y ejecucion del Admin para la configuración de dicho CRM y orquetación de los Microfrontends participantes"],
+      "Crecí de Semi Senior a Senior Software Engineer participando en el desarrollo de un CRM de gestión de casos y en su expansión a otras áreas de la empresa.",
+    longDescription: `En Mercado Libre participé en el desarrollo y mantenimiento de un CRM para la gestión de casos, utilizado por más de 25.000 representantes de Customer Experience. También colaboré en el diseño y la implementación del administrador del CRM y en la orquestación de sus microfrontends.<br><br>
+    Durante la evolución del producto, participé en la adopción de capacidades agénticas para incorporar agentes a los flujos de trabajo del CRM. Trabajé en la mejora de la telemetría para comprender mejor el comportamiento de la plataforma y facilitar su observabilidad.<br><br>
+    También contribuí a la tenantización del CRM, ampliando una solución nacida en Customer Support para que otras áreas de gestión de la empresa pudieran utilizarla según sus necesidades.<br><br>
+    Mi trabajo incluyó la coordinación entre equipos y la gestión del trabajo con equipos externos que adoptaron el CRM. Participé en integraciones a gran escala y en decisiones de producto, acompañando las necesidades de los equipos usuarios. También contribuí a mantener la seguridad del sistema y a la aplicación de parches críticos. En abril de 2026 ascendí de Semi Senior a Senior Software Engineer.`,
+    responsibilities: [
+      "Desarrollar y mantener funcionalidades del CRM para la gestión de casos.",
+      "Colaborar en el administrador del CRM y la orquestación de sus microfrontends.",
+      "Participar en la adopción de capacidades agénticas dentro del CRM.",
+      "Mejorar la telemetría y colaborar en la adaptación del producto a un modelo multi-tenant.",
+      "Coordinar el trabajo entre equipos y gestionar la colaboración con equipos externos que adoptan el CRM.",
+      "Participar en integraciones a gran escala y en decisiones de producto.",
+      "Contribuir a la seguridad del sistema y a la aplicación de parches críticos.",
+    ],
     technologies: ["React.js", "TypeScript", "Internal libraries"],
     color: "orange",
-    achievements: ["Responsable de ejecucion de main features para el Admin del CRM", "Responsable de la ejecución del sistema de Search del mismo CRM"],
+    achievements: [
+      "Implementé funcionalidades principales del administrador y el sistema de búsqueda del CRM.",
+      "Contribuí a extender el CRM desde Customer Support hacia otras áreas de gestión mediante la tenantización.",
+      "Participé en la incorporación de capacidades agénticas y en la mejora de la telemetría del producto.",
+      "Acompañé la adopción del CRM por equipos externos y participé en la coordinación y las decisiones de producto.",
+    ],
   },
   inventa: {
     endDate: new Date("2024-09-15"),
@@ -126,4 +142,11 @@ export const experiences = {
       "Lideré la migración de una tienda de React Classes a React Hooks",
     ],
   },
+};
+
+export const roleMilestones: Partial<Record<keyof typeof experiences, { date: Date; role: "semiSenior" | "senior" }[]>> = {
+  mercadoLibre: [
+    { date: new Date("2024-11-04"), role: "semiSenior" },
+    { date: new Date("2026-04-01"), role: "senior" },
+  ],
 };

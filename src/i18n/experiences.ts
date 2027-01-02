@@ -1,4 +1,4 @@
-import { experiences } from "../data/experiences";
+import { experiences, roleMilestones } from "../data/experiences";
 import type { Locale } from "./index";
 
 type Company = keyof typeof experiences;
@@ -8,13 +8,21 @@ type Copy = Pick<(typeof experiences)[Company],
 const translated: Record<Exclude<Locale, "es">, Record<Company, Copy>> = {
   en: {
     mercadoLibre: {
-      shortDescription: "Taking on a new challenge at one of Latin America's largest companies.",
-      longDescription: "I develop and maintain a CRM used by more than 25,000 customer experience representatives. I also collaborate on the design and implementation of its administration app and the orchestration of participating microfrontends.",
+      shortDescription: "I grew from Semi Senior to Senior Software Engineer while contributing to a case management CRM and its expansion into other areas of the company.",
+      longDescription: `At Mercado Libre, I contributed to the development and maintenance of a case management CRM used by more than 25,000 customer experience representatives. I also collaborated on the design and implementation of its administration app and microfrontend orchestration.<br><br>
+      As the product evolved, I participated in adopting agentic capabilities within CRM workflows. I also worked on improving telemetry to better understand the platform's behavior and observability.<br><br>
+      I contributed to making the CRM multi-tenant, extending a solution originally built for Customer Support to other management areas of the company.<br><br>
+      My work also included coordinating across teams and managing collaboration with external teams adopting the CRM. I participated in large-scale integrations and product decisions, and contributed to maintaining system security and applying critical patches. In April 2026, I was promoted from Semi Senior to Senior Software Engineer.`,
       responsibilities: [
         "Develop and maintain the CRM for more than 25,000 CX representatives.",
         "Collaborate on the design and development of the administration app and its microfrontend orchestration.",
+        "Participate in the adoption of agentic capabilities within the CRM.",
+        "Improve telemetry and help adapt the product to a multi-tenant model.",
+        "Coordinate work across teams and manage collaboration with external teams adopting the CRM.",
+        "Participate in large-scale integrations and product decisions.",
+        "Contribute to system security and the application of critical patches.",
       ],
-      achievements: ["Delivered major features for the CRM administration app.", "Delivered the CRM search system."],
+      achievements: ["Delivered major features for the CRM administration app and its search system.", "Helped extend the CRM from Customer Support to other management areas through multi-tenancy.", "Contributed to agentic capabilities and improved product telemetry.", "Supported CRM adoption by external teams and participated in coordination and product decisions."],
     },
     inventa: {
       shortDescription: "I started by helping build a B2B marketplace and later led the frontend of the Order Management back office using Next.js 12 and TypeScript. I also learned Portuguese and used it daily with my colleagues.",
@@ -61,13 +69,21 @@ const translated: Record<Exclude<Locale, "es">, Record<Company, Copy>> = {
   },
   "pt-br": {
     mercadoLibre: {
-      shortDescription: "Um novo desafio em uma das maiores empresas da América Latina.",
-      longDescription: "Desenvolvo e mantenho um CRM usado por mais de 25 mil representantes de experiência do cliente. Também colaboro no desenho e na implementação do aplicativo de administração e na orquestração dos microfrontends participantes.",
+      shortDescription: "Cresci de Semi Senior para Senior Software Engineer participando do desenvolvimento de um CRM de gestão de casos e de sua expansão para outras áreas da empresa.",
+      longDescription: `No Mercado Libre, participei do desenvolvimento e da manutenção de um CRM de gestão de casos usado por mais de 25 mil representantes de experiência do cliente. Também colaborei no desenho e na implementação do aplicativo de administração e na orquestração dos microfrontends.<br><br>
+      Na evolução do produto, participei da adoção de capacidades agênticas nos fluxos de trabalho do CRM. Trabalhei também na melhoria da telemetria para compreender melhor o comportamento da plataforma e sua observabilidade.<br><br>
+      Contribuí para tornar o CRM multi-tenant, ampliando uma solução criada para Customer Support para outras áreas de gestão da empresa.<br><br>
+      Meu trabalho também incluiu a coordenação entre equipes e a gestão da colaboração com equipes externas que adotaram o CRM. Participei de integrações em grande escala e de decisões de produto, além de contribuir para a segurança do sistema e a aplicação de correções críticas. Em abril de 2026, fui promovido de Semi Senior para Senior Software Engineer.`,
       responsibilities: [
         "Desenvolver e manter o CRM para mais de 25 mil representantes de CX.",
         "Colaborar no desenho e desenvolvimento do aplicativo de administração e na orquestração de microfrontends.",
+        "Participar da adoção de capacidades agênticas no CRM.",
+        "Melhorar a telemetria e colaborar na adaptação do produto ao modelo multi-tenant.",
+        "Coordenar o trabalho entre equipes e gerir a colaboração com equipes externas que adotam o CRM.",
+        "Participar de integrações em grande escala e de decisões de produto.",
+        "Contribuir para a segurança do sistema e a aplicação de correções críticas.",
       ],
-      achievements: ["Entreguei funcionalidades importantes para o administrador do CRM.", "Entreguei o sistema de busca do CRM."],
+      achievements: ["Entreguei funcionalidades importantes para o administrador e o sistema de busca do CRM.", "Contribuí para expandir o CRM de Customer Support para outras áreas de gestão com o modelo multi-tenant.", "Participei da adoção de capacidades agênticas e da melhoria da telemetria do produto.", "Apoiei a adoção do CRM por equipes externas e participei da coordenação e das decisões de produto."],
     },
     inventa: {
       shortDescription: "Comecei ajudando no desenvolvimento de um marketplace B2B e depois liderei o frontend do backoffice de Order Management com Next.js 12 e TypeScript. Com o tempo, aprendi português e passei a usá-lo diariamente com meus colegas.",
@@ -116,17 +132,17 @@ const translated: Record<Exclude<Locale, "es">, Record<Company, Copy>> = {
 
 const roles: Record<Locale, Record<Company, string>> = {
   es: {
-    mercadoLibre: "Ingeniero de software",
+    mercadoLibre: "Ingeniero de software sénior",
     inventa: "Ingeniero de software frontend",
     cruce: "Desarrollador frontend",
   },
   en: {
-    mercadoLibre: "Software Engineer",
+    mercadoLibre: "Senior Software Engineer",
     inventa: "Frontend Software Engineer",
     cruce: "Frontend Developer",
   },
   "pt-br": {
-    mercadoLibre: "Engenheiro de software",
+    mercadoLibre: "Engenheiro de software sênior",
     inventa: "Engenheiro de software frontend",
     cruce: "Desenvolvedor frontend",
   },
@@ -135,5 +151,13 @@ const roles: Record<Locale, Record<Company, string>> = {
 export function getExperience(company: Company, locale: Locale) {
   const original = experiences[company];
   const copy = locale === "es" ? original : { ...original, ...translated[locale][company] };
-  return { ...copy, title: roles[locale][company] };
+  const milestoneLabels: Record<Locale, Record<"semiSenior" | "senior", string>> = {
+    es: { semiSenior: "Ingeniero de software Semi Senior", senior: roles.es.mercadoLibre },
+    en: { semiSenior: "Semi Senior Software Engineer", senior: roles.en.mercadoLibre },
+    "pt-br": { semiSenior: "Engenheiro de software pleno", senior: roles["pt-br"].mercadoLibre },
+  };
+  const milestones = (roleMilestones[company] ?? []).map(({ date, role }) => ({
+    date, label: milestoneLabels[locale][role],
+  }));
+  return { ...copy, title: roles[locale][company], milestones };
 }

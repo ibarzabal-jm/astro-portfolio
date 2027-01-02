@@ -36,3 +36,14 @@ test("section routes are generated with matching language links and canonicals",
     }
   }
 });
+
+test("Mercado Libre roles share a detail page and show career progression", () => {
+  for (const locale of locales) {
+    const home = readFileSync(new URL(`../dist${sectionPath(locale, "home")}/index.html`, import.meta.url), "utf8");
+    const detailPath = pagePath(locale, "mercadoLibre");
+    assert.ok(home.split(`href="${detailPath}"`).length - 1 >= 2, locale);
+    const detail = readFileSync(new URL(`../dist${detailPath}/index.html`, import.meta.url), "utf8");
+    assert.ok(detail.includes("2026"), locale);
+    assert.ok(detail.includes("multi-tenant") || detail.includes("multi-tenancy"), locale);
+  }
+});
