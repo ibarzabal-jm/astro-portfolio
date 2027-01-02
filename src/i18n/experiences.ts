@@ -132,7 +132,7 @@ const translated: Record<Exclude<Locale, "es">, Record<Company, Copy>> = {
 
 const roles: Record<Locale, Record<Company, string>> = {
   es: {
-    mercadoLibre: "Ingeniero de software sénior",
+    mercadoLibre: "Ingeniero de software Senior",
     inventa: "Ingeniero de software frontend",
     cruce: "Desarrollador frontend",
   },
@@ -142,7 +142,7 @@ const roles: Record<Locale, Record<Company, string>> = {
     cruce: "Frontend Developer",
   },
   "pt-br": {
-    mercadoLibre: "Engenheiro de software sênior",
+    mercadoLibre: "Engenheiro de software Senior",
     inventa: "Engenheiro de software frontend",
     cruce: "Desenvolvedor frontend",
   },
